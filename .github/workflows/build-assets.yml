@@ -1,0 +1,45 @@
+name: Build CrystalOS assets
+
+on:
+  push:
+    paths:
+      - ".github/workflows/build-assets.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the theme
+        uses: actions/checkout@v4
+
+      - name: Install Pillow
+        run: python3 -m pip install --quiet pillow
+
+      - name: Draw the Plasma style SVGs
+        run: python3 tools/make-svgs.py
+
+      - name: Make the wallpapers and previews
+        run: |
+          curl -fsSL -o /tmp/aurora.jpg "https://www.codebuff.com/api/v1/generate-image/5549727a-69fb-4a99-8595-aed934aa8c76.jpg"
+          python3 tools/make-images.py /tmp/aurora.jpg
+
+      - name: Zip the theme folder
+        run: |
+          rm -rf /tmp/stage
+          mkdir -p /tmp/stage/crystalos-theme
+          rsync -a --exclude .git --exclude .github --exclude tools --exclude crystalos-theme.zip ./ /tmp/stage/crystalos-theme/
+          (cd /tmp/stage && zip -r -q "$GITHUB_WORKSPACE/crystalos-theme.zip" crystalos-theme)
+          unzip -t crystalos-theme.zip > /dev/null
+          unzip -l crystalos-theme.zip | tail -3
+
+      - name: Commit the assets
+        run: |
+          git config user.name "CrystalOS"
+          git config user.email "crystalos@users.noreply.github.com"
+          git add -A
+          git commit -m "Add the aurora wallpapers, previews and the ready-to-share zip"
+          git push
