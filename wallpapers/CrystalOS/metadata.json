@@ -1,0 +1,15 @@
+{
+  "KPlugin": {
+    "Authors": [
+      {
+        "Name": "CrystalOS",
+        "Email": ""
+      }
+    ],
+    "Description": "A dark teal aurora for the CrystalOS desktop",
+    "Id": "CrystalOS",
+    "License": "CC-BY-SA-4.0",
+    "Name": "CrystalOS Aurora",
+    "Version": "1.0"
+  }
+}

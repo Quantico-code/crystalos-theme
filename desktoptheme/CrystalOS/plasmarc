@@ -1,0 +1,17 @@
+[Settings]
+FallbackTheme=breeze-dark
+
+[ContrastEffect]
+enabled=true
+contrast=0.35
+intensity=1.6
+saturation=1.5
+
+[BlurBehindEffect]
+enabled=true
+
+[Wallpaper]
+defaultWallpaperTheme=CrystalOS
+defaultFileSuffix=.jpg
+defaultWidth=2560
+defaultHeight=1440

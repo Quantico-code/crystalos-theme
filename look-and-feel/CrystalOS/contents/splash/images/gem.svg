@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3FE3C4" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#17C3A8" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="facetLight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#A8F0DC"/>
+      <stop offset="1" stop-color="#3FE3C4"/>
+    </linearGradient>
+    <linearGradient id="facetMid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3FE3C4"/>
+      <stop offset="1" stop-color="#17C3A8"/>
+    </linearGradient>
+    <linearGradient id="facetDeep" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#17C3A8"/>
+      <stop offset="1" stop-color="#0A8074"/>
+    </linearGradient>
+    <linearGradient id="facetEdge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0F6F64"/>
+      <stop offset="1" stop-color="#0A4A44"/>
+    </linearGradient>
+  </defs>
+
+  <ellipse cx="64" cy="112" rx="42" ry="9" fill="url(#glow)"/>
+
+  <!-- crown -->
+  <polygon points="64,8 88,34 40,34" fill="url(#facetLight)"/>
+  <polygon points="64,8 88,34 64,34" fill="url(#facetMid)" opacity="0.85"/>
+  <polygon points="40,34 88,34 64,52" fill="url(#facetMid)"/>
+  <polygon points="40,34 64,34 64,52" fill="url(#facetDeep)" opacity="0.9"/>
+
+  <!-- body -->
+  <polygon points="40,34 64,52 48,104" fill="url(#facetDeep)"/>
+  <polygon points="64,52 88,34 80,104" fill="url(#facetMid)" opacity="0.92"/>
+  <polygon points="48,104 64,52 80,104" fill="url(#facetDeep)" opacity="0.75"/>
+  <polygon points="48,104 80,104 64,118" fill="url(#facetEdge)"/>
+
+  <!-- bright edges -->
+  <polyline points="40,34 64,8 88,34" fill="none" stroke="#EAF6F2" stroke-opacity="0.55" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="40,34 48,104 64,118 80,104 88,34" fill="none" stroke="#A8F0DC" stroke-opacity="0.45" stroke-width="1.4" stroke-linejoin="round"/>
+  <line x1="64" y1="8" x2="64" y2="118" stroke="#A8F0DC" stroke-opacity="0.3" stroke-width="1.2"/>
+</svg>

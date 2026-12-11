@@ -1,0 +1,17 @@
+{
+  "KPlugin": {
+    "Authors": [
+      {
+        "Name": "CrystalOS",
+        "Email": ""
+      }
+    ],
+    "Description": "CrystalOS: focus, research, create. A calm dark teal aurora desktop.",
+    "Id": "org.kde.crystalos.desktop",
+    "License": "GPL-3.0+",
+    "Name": "CrystalOS",
+    "Version": "1.0",
+    "Website": "https://github.com/Quantico-code/crystalos-theme"
+  },
+  "X-Plasma-APIVersion": "2"
+}

@@ -1,0 +1,19 @@
+{
+  "KPlugin": {
+    "Authors": [
+      {
+        "Name": "CrystalOS",
+        "Email": ""
+      }
+    ],
+    "Category": "",
+    "Description": "Dark teal aurora glass panels, panels and tooltips for CrystalOS",
+    "EnabledByDefault": true,
+    "Id": "CrystalOS",
+    "License": "GPL-3.0+",
+    "Name": "CrystalOS",
+    "Version": "1.0",
+    "Website": "https://github.com/Quantico-code/crystalos-theme"
+  },
+  "X-Plasma-API": "5.0"
+}
