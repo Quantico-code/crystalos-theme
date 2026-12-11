@@ -153,6 +153,7 @@ Checks that passed:
 - `contents/layout.js` and `contents/layouts/org.kde.plasma.desktop-layout.js` pass `node --check`.
 - The layout script runs in a fake Plasma menu without errors: two panels, the top bar order, the dock order, the launcher in the dock, the wallpaper.
 - The launcher's maths parser is tested with normal sums and with bad input.
+- The four QML files parse with `qmllint` from Qt 6.9. The only warnings are the KDE modules that are not installed on this build machine.
 - No file in the theme folder is empty.
 - The wallpapers are 1440x900, 1920x1080 and 2560x1440 pixels.
 - The colour scheme and the theme `colors` file parse as INI files.
@@ -173,7 +174,7 @@ Not tested, because this build machine has no Plasma session:
 - Whether the launcher opens full screen on your screen, and whether every key works.
 - Whether the launcher's app list finds every app on your system.
 - Whether the moving wallpaper plugin loads.
-- The QML files are not syntax-checked. No QML tool was available here.
+- The QML files parse, but no Plasma module was loaded here, so their types and properties are not checked.
 - The five shortcuts are not fired. Plasma reads command shortcuts at login.
 
 Window decorations use Breeze, not a custom decoration. A handmade decoration is easy to make badly, and Plasma 6 is strict about it.

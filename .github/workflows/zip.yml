@@ -1,0 +1,32 @@
+name: Rebuild the zip
+
+# Temporary: rebuilds crystalos-theme.zip, then is removed.
+on:
+  push:
+    paths:
+      - ".github/workflows/zip.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Zip the theme
+        run: |
+          rm -f crystalos-theme.zip
+          zip -qr crystalos-theme.zip . -x 'tools/*' -x '.github/*' -x '.git/*' -x '*.zip'
+          unzip -tq crystalos-theme.zip
+          unzip -Z1 crystalos-theme.zip | wc -l
+
+      - name: Commit the zip
+        run: |
+          git config user.name "CrystalOS build"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -m "Rebuild the zip" || echo "nothing to commit"
+          git push
