@@ -1,44 +1,55 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="216" height="136" viewBox="0 0 216 136">
+<svg xmlns="http://www.w3.org/2000/svg" width="224" height="144" viewBox="0 0 224 144">
   <title>CrystalOS opaque background</title>
   <defs>
     <linearGradient id="shadowTop" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="0.55" stop-color="#000000" stop-opacity="0.0"/>
       <stop offset="1" stop-color="#000000" stop-opacity="0.0"/>
     </linearGradient>
     <linearGradient id="shadowBottom" x1="0" y1="1" x2="0" y2="0">
       <stop offset="0" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="0.55" stop-color="#000000" stop-opacity="0.0"/>
       <stop offset="1" stop-color="#000000" stop-opacity="0.0"/>
     </linearGradient>
     <linearGradient id="shadowLeft" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="0.55" stop-color="#000000" stop-opacity="0.0"/>
       <stop offset="1" stop-color="#000000" stop-opacity="0.0"/>
     </linearGradient>
     <linearGradient id="shadowRight" x1="1" y1="0" x2="0" y2="0">
       <stop offset="0" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="0.55" stop-color="#000000" stop-opacity="0.0"/>
       <stop offset="1" stop-color="#000000" stop-opacity="0.0"/>
     </linearGradient>
     <radialGradient id="shadowCorner" cx="0.5" cy="0.5" r="0.5">
       <stop offset="0" stop-color="#000000" stop-opacity="0.0"/>
       <stop offset="1" stop-color="#000000" stop-opacity="0"/>
     </radialGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#A8F0DC" stop-opacity="0"/>
+      <stop offset="0.12" stop-color="#A8F0DC" stop-opacity="0.30"/>
+      <stop offset="0.5" stop-color="#EAF6F2" stop-opacity="0.55"/>
+      <stop offset="0.88" stop-color="#A8F0DC" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#A8F0DC" stop-opacity="0"/>
+    </linearGradient>
   </defs>
-  <g id="shadow-topleft"><rect x="0" y="0" width="8" height="8" fill="url(#shadowCorner)"/></g>
-  <g id="shadow-top"><rect x="8" y="0" width="200" height="8" fill="url(#shadowTop)"/></g>
-  <g id="shadow-topright"><rect x="208" y="0" width="8" height="8" fill="url(#shadowCorner)"/></g>
-  <g id="shadow-left"><rect x="0" y="8" width="8" height="120" fill="url(#shadowLeft)"/></g>
-  <g id="shadow-right"><rect x="208" y="8" width="8" height="120" fill="url(#shadowRight)"/></g>
-  <g id="shadow-bottomleft"><rect x="0" y="128" width="8" height="8" fill="url(#shadowCorner)"/></g>
-  <g id="shadow-bottom"><rect x="8" y="128" width="200" height="8" fill="url(#shadowBottom)"/></g>
-  <g id="shadow-bottomright"><rect x="208" y="128" width="8" height="8" fill="url(#shadowCorner)"/></g>
-  <g id="topleft"><path d="M 8,26 A 18,18 0 0 1 26,8 L 26,26 Z" fill="#0A2028" fill-opacity="1"/><path d="M 8,26 A 18,18 0 0 1 26,8" fill="none" stroke="#A8F0DC" stroke-opacity="0.22" stroke-width="1"/></g>
-  <g id="top"><rect x="26" y="8" width="164" height="18" fill="#0A2028" fill-opacity="1"/><rect x="26" y="8" width="164" height="1" fill="#A8F0DC" fill-opacity="0.22"/></g>
-  <g id="topright"><path d="M 8,8 A 18,18 0 0 1 208,26 L 8,26 Z" fill="#0A2028" fill-opacity="1"/><path d="M 190,8 A 18,18 0 0 1 208,26" fill="none" stroke="#A8F0DC" stroke-opacity="0.22" stroke-width="1"/></g>
-  <g id="left"><rect x="8" y="26" width="18" height="84" fill="#0A2028" fill-opacity="1"/><rect x="8" y="26" width="1" height="84" fill="#A8F0DC" fill-opacity="0.22"/></g>
-  <g id="center"><rect x="26" y="26" width="164" height="84" fill="#0A2028" fill-opacity="1"/></g>
-  <g id="right"><rect x="190" y="26" width="18" height="84" fill="#0A2028" fill-opacity="1"/><rect x="207" y="26" width="1" height="84" fill="#A8F0DC" fill-opacity="0.22"/></g>
-  <g id="bottomleft"><path d="M 8,110 A 18,18 0 0 1 26,128 L 26,110 Z" fill="#0A2028" fill-opacity="1"/><path d="M 8,110 A 18,18 0 0 1 26,128" fill="none" stroke="#A8F0DC" stroke-opacity="0.22" stroke-width="1"/></g>
-  <g id="bottom"><rect x="26" y="110" width="164" height="18" fill="#0A2028" fill-opacity="1"/><rect x="26" y="127" width="164" height="1" fill="#A8F0DC" fill-opacity="0.22"/></g>
-  <g id="bottomright"><path d="M 208,110 A 18,18 0 0 1 190,128 L 190,110 Z" fill="#0A2028" fill-opacity="1"/><path d="M 208,110 A 18,18 0 0 1 190,128" fill="none" stroke="#A8F0DC" stroke-opacity="0.22" stroke-width="1"/></g>
-  <g id="hint-stretch-borders"><rect x="26" y="8" width="1" height="1" fill="none"/></g>
+  <g id="shadow-topleft"><rect x="0" y="0" width="12" height="12" fill="url(#shadowCorner)"/></g>
+  <g id="shadow-top"><rect x="12" y="0" width="200" height="12" fill="url(#shadowTop)"/></g>
+  <g id="shadow-topright"><rect x="212" y="0" width="12" height="12" fill="url(#shadowCorner)"/></g>
+  <g id="shadow-left"><rect x="0" y="12" width="12" height="120" fill="url(#shadowLeft)"/></g>
+  <g id="shadow-right"><rect x="212" y="12" width="12" height="120" fill="url(#shadowRight)"/></g>
+  <g id="shadow-bottomleft"><rect x="0" y="132" width="12" height="12" fill="url(#shadowCorner)"/></g>
+  <g id="shadow-bottom"><rect x="12" y="132" width="200" height="12" fill="url(#shadowBottom)"/></g>
+  <g id="shadow-bottomright"><rect x="212" y="132" width="12" height="12" fill="url(#shadowCorner)"/></g>
+  <g id="topleft"><path d="M 12,32 A 20,20 0 0 1 32,12 L 32,32 Z" fill="#0A2028" fill-opacity="1"/><path d="M 12,32 A 20,20 0 0 1 32,12" fill="none" stroke="#A8F0DC" stroke-opacity="0.24" stroke-width="1"/></g>
+  <g id="top"><rect x="32" y="12" width="160" height="20" fill="#0A2028" fill-opacity="1"/><rect x="32" y="12" width="160" height="1.5" fill="url(#edge)"/><rect x="32" y="14" width="160" height="1" fill="#EAF6F2" fill-opacity="0.05"/></g>
+  <g id="topright"><path d="M 12,12 A 20,20 0 0 1 212,32 L 12,32 Z" fill="#0A2028" fill-opacity="1"/><path d="M 192,12 A 20,20 0 0 1 212,32" fill="none" stroke="#A8F0DC" stroke-opacity="0.24" stroke-width="1"/></g>
+  <g id="left"><rect x="12" y="32" width="20" height="80" fill="#0A2028" fill-opacity="1"/><rect x="12" y="32" width="1" height="80" fill="#A8F0DC" fill-opacity="0.24"/></g>
+  <g id="center"><rect x="32" y="32" width="160" height="80" fill="#0A2028" fill-opacity="1"/></g>
+  <g id="right"><rect x="192" y="32" width="20" height="80" fill="#0A2028" fill-opacity="1"/><rect x="211" y="32" width="1" height="80" fill="#A8F0DC" fill-opacity="0.24"/></g>
+  <g id="bottomleft"><path d="M 12,112 A 20,20 0 0 1 32,132 L 32,112 Z" fill="#0A2028" fill-opacity="1"/><path d="M 12,112 A 20,20 0 0 1 32,132" fill="none" stroke="#A8F0DC" stroke-opacity="0.24" stroke-width="1"/></g>
+  <g id="bottom"><rect x="32" y="112" width="160" height="20" fill="#0A2028" fill-opacity="1"/><rect x="32" y="131" width="160" height="1" fill="#A8F0DC" fill-opacity="0.24"/></g>
+  <g id="bottomright"><path d="M 212,112 A 20,20 0 0 1 192,132 L 192,112 Z" fill="#0A2028" fill-opacity="1"/><path d="M 212,112 A 20,20 0 0 1 192,132" fill="none" stroke="#A8F0DC" stroke-opacity="0.24" stroke-width="1"/></g>
+  <g id="hint-stretch-borders"><rect x="32" y="12" width="1" height="1" fill="none"/></g>
 </svg>
