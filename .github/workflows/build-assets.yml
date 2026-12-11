@@ -1,0 +1,43 @@
+name: Build theme assets
+
+on:
+  push:
+    paths:
+      - "tools/**"
+      - ".github/workflows/build-assets.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Pillow
+        run: python3 -m pip install --user pillow
+
+      - name: Fetch the aurora source
+        run: curl -fsSL -o /tmp/aurora.jpg "https://www.codebuff.com/api/v1/generate-image/5549727a-69fb-4a99-8595-aed934aa8c76.jpg"
+
+      - name: Draw the Plasma style SVGs
+        run: python3 tools/make-svgs.py
+
+      - name: Make the images
+        run: python3 tools/make-images.py /tmp/aurora.jpg
+
+      - name: Zip the theme
+        run: |
+          rm -f crystalos-theme.zip
+          zip -qr crystalos-theme.zip . -x 'tools/*' -x '.github/*' -x '*.zip'
+          unzip -tq crystalos-theme.zip
+
+      - name: Commit the built files
+        run: |
+          git config user.name "CrystalOS build"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -m "Build the glass SVGs, wallpapers, previews and zip" || echo "nothing to commit"
+          git push

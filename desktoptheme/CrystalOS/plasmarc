@@ -3,9 +3,9 @@ FallbackTheme=breeze-dark
 
 [ContrastEffect]
 enabled=true
-contrast=0.35
-intensity=1.6
-saturation=1.5
+contrast=0.45
+intensity=1.8
+saturation=1.6
 
 [BlurBehindEffect]
 enabled=true

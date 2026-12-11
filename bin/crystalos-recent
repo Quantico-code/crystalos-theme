@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# CrystalOS: list recent files for the launcher.
+# One line per file:  Name<TAB>file:// URL
+
+set -uo pipefail
+
+xbel="${HOME}/.local/share/recently-used.xbel"
+[ -f "$xbel" ] || exit 0
+
+grep -o 'href="file://[^"]*"' "$xbel" 2>/dev/null \
+    | sed 's/^href="//; s/"$//' \
+    | tail -n 20 \
+    | while IFS= read -r url; do
+        path="${url#file://}"
+        [ -f "$path" ] || continue
+        printf '%s\t%s\n' "$(basename "$path")" "$url"
+    done

@@ -1,0 +1,15 @@
+{
+  "KPlugin": {
+    "Authors": [
+      {
+        "Name": "CrystalOS",
+        "Email": ""
+      }
+    ],
+    "Description": "The CrystalOS aurora, softer and dimmer, with no motion",
+    "Id": "CrystalOSCalm",
+    "License": "CC-BY-SA-4.0",
+    "Name": "CrystalOS Aurora Calm",
+    "Version": "1.0"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "KPlugin": {
+    "Authors": [
+      {
+        "Name": "CrystalOS",
+        "Email": ""
+      }
+    ],
+    "Category": "Application Launchers",
+    "Description": "Full screen launcher with a search pill, grouped results, an app grid and a power cluster",
+    "EnabledByDefault": true,
+    "Icon": "system-search",
+    "Id": "org.kde.crystalos.launcher",
+    "License": "GPL-3.0+",
+    "Name": "CrystalOS Launcher",
+    "Version": "1.0",
+    "Website": "https://github.com/Quantico-code/crystalos-theme"
+  },
+  "KPackageStructure": "Plasma/Applet",
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

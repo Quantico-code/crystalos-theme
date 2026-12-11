@@ -23,5 +23,14 @@ ButtonsOnRight=
 [kwinrc][TabBox]
 LayoutName=org.kde.breeze.desktop
 
+[kwinrc][Effect-blur]
+Enabled=true
+
+[kwinrc][Effect-backgroundcontrast]
+Enabled=true
+
+[kwinrc][Effect-fade]
+Enabled=true
+
 [Wallpaper]
 Image=CrystalOS

@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# CrystalOS: list the installed apps for the launcher.
+# One line per app:  Name<TAB>Icon<TAB>Exec
+
+set -uo pipefail
+
+for dir in /usr/share/applications "${HOME}/.local/share/applications" /var/lib/flatpak/exports/share/applications; do
+    [ -d "$dir" ] || continue
+    for file in "$dir"/*.desktop; do
+        [ -f "$file" ] || continue
+        grep -q '^NoDisplay=true' "$file" && continue
+        grep -q '^Hidden=true' "$file" && continue
+        name="$(sed -n 's/^Name=//p' "$file" | head -n 1)"
+        icon="$(sed -n 's/^Icon=//p' "$file" | head -n 1)"
+        exec_line="$(sed -n 's/^Exec=//p' "$file" | head -n 1)"
+        [ -n "$name" ] || continue
+        [ -n "$exec_line" ] || continue
+        printf '%s\t%s\t%s\n' "$name" "${icon:-application-x-executable}" "$exec_line"
+    done
+done | sort -u -t "$(printf '\t')" -k1,1

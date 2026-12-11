@@ -6,8 +6,8 @@
 // Both files are kept identical. Change one, change the other.
 //
 // The layout makes two things:
-//   1. a thin top bar with the workspace pager, the clock and the system tray
-//   2. a narrow left dock with pinned apps, a launcher and the bin
+//   1. a thin top bar with the workspace pager, a small system monitor, the clock and the tray
+//   2. a narrow left dock with pinned apps, the CrystalOS launcher and the bin
 
 var plasma = getApiVersion(1);
 
@@ -51,8 +51,13 @@ topBar.hiding = "none";
 var workspace = topBar.addWidget("org.kde.plasma.pager");
 setOption(workspace, ["General"], "showDesktopNames", true);
 
-// A spacer pushes the clock and the tray to the right edge.
+// A spacer pushes the rest to the right edge.
 topBar.addSpacer("center");
+
+// A small, quiet system monitor: CPU and RAM in the corner.
+var monitor = topBar.addWidget("org.kde.plasma.systemmonitor");
+setOption(monitor, ["General"], "title", "");
+setOption(monitor, ["Appearance"], "fontSize", 9);
 
 // Clock and date, for example "Mon 8 Dec 2026".
 var clock = topBar.addWidget("org.kde.plasma.digitalclock");
@@ -60,7 +65,7 @@ setOption(clock, ["Appearance"], "showDate", true);
 setOption(clock, ["Appearance"], "dateFormat", "custom");
 setOption(clock, ["Appearance"], "customDateFormat", "ddd d MMM yyyy");
 
-// Network, volume, battery and brightness live in the system tray.
+// Network, volume, battery, brightness and clipboard history live in the tray.
 topBar.addWidget("org.kde.plasma.systemtray");
 
 // ---------------------------------------------------------------------------
@@ -79,10 +84,10 @@ setOption(tasks, ["General"], "launchers", dockFavorites);
 setOption(tasks, ["General"], "showOnlyMinimized", false);
 
 // A thin line between the apps and the launcher.
-dock.addWidget("org.kde.plasma.marginsseparator");
+dock.addWidget("org.kde.plasma.marginalsseparator");
 
-// Launcher with applications and search, then the bin at the bottom.
-dock.addWidget("org.kde.plasma.kickoff");
+// The CrystalOS launcher, then the bin at the bottom.
+dock.addWidget("org.kde.crystalos.launcher");
 dock.addSpacer("left");
 dock.addWidget("org.kde.plasma.trash");
 
