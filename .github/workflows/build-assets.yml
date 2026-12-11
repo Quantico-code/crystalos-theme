@@ -32,13 +32,14 @@ jobs:
       - name: Zip the theme
         run: |
           rm -f crystalos-theme.zip
-          zip -qr crystalos-theme.zip . -x 'tools/*' -x '.github/*' -x '*.zip'
+          zip -qr crystalos-theme.zip . -x 'tools/*' -x '.github/*' -x '.git/*' -x '*.zip'
           unzip -tq crystalos-theme.zip
+          unzip -Z1 crystalos-theme.zip | wc -l
 
       - name: Commit the built files
         run: |
           git config user.name "CrystalOS build"
           git config user.email "actions@github.com"
           git add -A
-          git commit -m "Build the glass SVGs, wallpapers, previews and zip" || echo "nothing to commit"
+          git commit -m "Rebuild the zip without the git folder" || echo "nothing to commit"
           git push
