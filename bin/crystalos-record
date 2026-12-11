@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# CrystalOS: start a screen recording of a chosen area.
+# Spectacle 24.12 and newer can record. Click its tray icon to finish.
+
+set -uo pipefail
+
+notify() {
+    if command -v notify-send >/dev/null 2>&1; then
+        notify-send -a CrystalOS "$1" "$2"
+    fi
+}
+
+if command -v spectacle >/dev/null 2>&1; then
+    if spectacle --background --record --region \
+            --desktopfile org.kde.spectacle.desktop >/dev/null 2>&1; then
+        notify "Recording started" "Pick an area. Click the Spectacle tray icon to finish."
+        exit 0
+    fi
+    if spectacle --background --record --region >/dev/null 2>&1; then
+        notify "Recording started" "Pick an area. Click the Spectacle tray icon to finish."
+        exit 0
+    fi
+fi
+
+# Older Spectacle still has the D-Bus call for region recording.
+if command -v qdbus6 >/dev/null 2>&1; then
+    if qdbus6 org.kde.Spectacle / org.kde.Spectacle.RecordRegion -1 >/dev/null 2>&1; then
+        notify "Recording started" "Pick an area. Click the Spectacle tray icon to finish."
+        exit 0
+    fi
+fi
+
+notify "Recording needs Spectacle" "Update the Spectacle tool, or install KDE Spectacle 24.12 or newer."
+exit 1

@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# CrystalOS: copy a region of the screen to the clipboard.
+# Then paste it into your group chat with Control+V.
+
+set -uo pipefail
+
+if ! command -v spectacle >/dev/null 2>&1; then
+    command -v notify-send >/dev/null 2>&1 && \
+        notify-send -a CrystalOS "Share needs Spectacle" "Install the Spectacle screenshot tool, then try again."
+    exit 1
+fi
+
+# --copy-image puts the shot on the clipboard. --region lets you pick the area.
+if spectacle --background --nonotify --region --copy-image \
+        --desktopfile org.kde.spectacle.desktop >/dev/null 2>&1; then
+    :
+elif spectacle --background --nonotify --region --copy-image >/dev/null 2>&1; then
+    :
+else
+    command -v notify-send >/dev/null 2>&1 && \
+        notify-send -a CrystalOS "Share cancelled" "No area was copied. Try again."
+    exit 0
+fi
+
+command -v notify-send >/dev/null 2>&1 && \
+    notify-send -a CrystalOS "Shot copied" "Paste it into your group chat with Control+V."
+exit 0

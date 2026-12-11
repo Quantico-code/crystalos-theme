@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# CrystalOS: open a new note in ~/Notes with the date and time in the name.
+
+set -uo pipefail
+
+note_dir="${HOME}/Notes"
+mkdir -p "$note_dir"
+
+stamp="$(date +%Y-%m-%d-%H%M)"
+file="$note_dir/Note-${stamp}.md"
+
+if [ ! -f "$file" ]; then
+    {
+        printf '# Note %s\n\n' "$(date '+%a %d %b %Y, %H:%M')"
+        printf -- '- \n\n'
+        printf '## Next steps\n\n'
+        printf -- '- \n'
+    } > "$file"
+fi
+
+if command -v kwrite >/dev/null 2>&1; then
+    exec kwrite "$file"
+elif command -v kate >/dev/null 2>&1; then
+    exec kate "$file"
+elif command -v xdg-open >/dev/null 2>&1; then
+    exec xdg-open "$file"
+fi
+
+if command -v notify-send >/dev/null 2>&1; then
+    notify-send -a CrystalOS "New note saved" "$file"
+fi
