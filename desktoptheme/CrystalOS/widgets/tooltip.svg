@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="174" height="62" viewBox="0 0 174 62">
+  <title>CrystalOS tooltip</title>
+  <defs>
+    <linearGradient id="shadowTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="shadowBottom" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="shadowLeft" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="shadowRight" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.35"/>
+    </linearGradient>
+    <radialGradient id="shadowCorner" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#000000" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g id="shadow-topleft"><rect x="0" y="0" width="7" height="7" fill="url(#shadowCorner)"/></g>
+  <g id="shadow-top"><rect x="7" y="0" width="160" height="7" fill="url(#shadowTop)"/></g>
+  <g id="shadow-topright"><rect x="167" y="0" width="7" height="7" fill="url(#shadowCorner)"/></g>
+  <g id="shadow-left"><rect x="0" y="7" width="7" height="48" fill="url(#shadowLeft)"/></g>
+  <g id="shadow-right"><rect x="167" y="7" width="7" height="48" fill="url(#shadowRight)"/></g>
+  <g id="shadow-bottomleft"><rect x="0" y="55" width="7" height="7" fill="url(#shadowCorner)"/></g>
+  <g id="shadow-bottom"><rect x="7" y="55" width="160" height="7" fill="url(#shadowBottom)"/></g>
+  <g id="shadow-bottomright"><rect x="167" y="55" width="7" height="7" fill="url(#shadowCorner)"/></g>
+  <g id="topleft"><path d="M 7,19 A 12,12 0 0 1 19,7 L 19,19 Z" fill="#081C24" fill-opacity="0.94"/><path d="M 7,19 A 12,12 0 0 1 19,7" fill="none" stroke="#A8F0DC" stroke-opacity="0.22" stroke-width="1"/></g>
+  <g id="top"><rect x="19" y="7" width="136" height="12" fill="#081C24" fill-opacity="0.94"/><rect x="19" y="7" width="136" height="1" fill="#A8F0DC" fill-opacity="0.22"/></g>
+  <g id="topright"><path d="M 7,7 A 12,12 0 0 1 167,19 L 7,19 Z" fill="#081C24" fill-opacity="0.94"/><path d="M 155,7 A 12,12 0 0 1 167,19" fill="none" stroke="#A8F0DC" stroke-opacity="0.22" stroke-width="1"/></g>
+  <g id="left"><rect x="7" y="19" width="12" height="24" fill="#081C24" fill-opacity="0.94"/><rect x="7" y="19" width="1" height="24" fill="#A8F0DC" fill-opacity="0.22"/></g>
+  <g id="center"><rect x="19" y="19" width="136" height="24" fill="#081C24" fill-opacity="0.94"/></g>
+  <g id="right"><rect x="155" y="19" width="12" height="24" fill="#081C24" fill-opacity="0.94"/><rect x="166" y="19" width="1" height="24" fill="#A8F0DC" fill-opacity="0.22"/></g>
+  <g id="bottomleft"><path d="M 7,43 A 12,12 0 0 1 19,55 L 19,43 Z" fill="#081C24" fill-opacity="0.94"/><path d="M 7,43 A 12,12 0 0 1 19,55" fill="none" stroke="#A8F0DC" stroke-opacity="0.22" stroke-width="1"/></g>
+  <g id="bottom"><rect x="19" y="43" width="136" height="12" fill="#081C24" fill-opacity="0.94"/><rect x="19" y="54" width="136" height="1" fill="#A8F0DC" fill-opacity="0.22"/></g>
+  <g id="bottomright"><path d="M 167,43 A 12,12 0 0 1 155,55 L 155,43 Z" fill="#081C24" fill-opacity="0.94"/><path d="M 167,43 A 12,12 0 0 1 155,55" fill="none" stroke="#A8F0DC" stroke-opacity="0.22" stroke-width="1"/></g>
+  <g id="hint-stretch-borders"><rect x="19" y="7" width="1" height="1" fill="none"/></g>
+</svg>
