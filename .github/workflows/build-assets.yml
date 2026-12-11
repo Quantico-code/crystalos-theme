@@ -1,5 +1,6 @@
 name: Build theme assets
 
+# Temporary: builds the binary assets and the zip, then is removed.
 on:
   push:
     paths:
