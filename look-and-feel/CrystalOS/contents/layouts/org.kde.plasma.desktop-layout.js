@@ -84,7 +84,7 @@ setOption(tasks, ["General"], "launchers", dockFavorites);
 setOption(tasks, ["General"], "showOnlyMinimized", false);
 
 // A thin line between the apps and the launcher.
-dock.addWidget("org.kde.plasma.marginalsseparator");
+dock.addWidget("org.kde.plasma.marginsseparator");
 
 // The CrystalOS launcher, then the bin at the bottom.
 dock.addWidget("org.kde.crystalos.launcher");
