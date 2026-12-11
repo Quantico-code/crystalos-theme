@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CrystalOS — preview</title>
+<style>
+  :root {
+    --bg: #06161C;
+    --bg-deep: #0A2028;
+    --aurora-mid: #123B44;
+    --glow: #17C3A8;
+    --glow-light: #3FE3C4;
+    --accent: #2FD8C0;
+    --accent-soft: #A8F0DC;
+    --text: #EAF6F2;
+    --text-dim: #93B3B0;
+    --panel: rgba(10, 34, 42, 0.62);
+    --stroke: rgba(168, 240, 220, 0.18);
+    --warn: #F2C14E;
+    --radius: 18px;
+    --radius-inner: 12px;
+    --radius-button: 10px;
+    --shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 0 20px 64px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+  }
+
+  .wrap { max-width: 940px; margin: 0 auto; }
+
+  /* Hero: the real wallpaper from the theme */
+  .hero {
+    position: relative;
+    margin: 20px auto 40px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    min-height: 320px;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    box-shadow: var(--shadow);
+    background: #06161C url("wallpapers/CrystalOS/contents/images/1440x900.jpg") center / cover no-repeat;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 60%, rgba(6,22,28,0.72), rgba(6,22,28,0.15) 70%);
+  }
+  .hero-inner { position: relative; z-index: 1; padding: 44px 20px; }
+  .hero img { width: 92px; height: 92px; }
+  h1 {
+    margin: 10px 0 4px;
+    font-size: clamp(32px, 7vw, 52px);
+    font-weight: 300;
+    letter-spacing: 0.12em;
+  }
+  .tagline { margin: 0; color: var(--accent-soft); letter-spacing: 0.14em; font-size: 14px; text-transform: uppercase; }
+  .sub { margin: 6px 0 0; color: var(--text-dim); font-size: 13px; letter-spacing: 0.08em; }
+
+  h2 {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin: 44px 0 14px;
+  }
+
+  /* Palette */
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  .swatch {
+    border-radius: var(--radius-inner);
+    border: 1px solid var(--stroke);
+    padding: 10px;
+    background: var(--panel);
+  }
+  .chip { height: 46px; border-radius: var(--radius-button); border: 1px solid rgba(168,240,220,0.08); }
+  .name { margin-top: 8px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .hex { font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: var(--text-dim); }
+
+  /* Mock desktop */
+  .desk {
+    border-radius: var(--radius);
+    border: 1px solid var(--stroke);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    background: #06161C url("wallpapers/CrystalOS/contents/images/1440x900.jpg") center / cover no-repeat;
+  }
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 5px 14px;
+    font-size: 11px;
+    color: var(--text-dim);
+    background: var(--panel);
+    border-bottom: 1px solid var(--stroke);
+    backdrop-filter: blur(14px);
+  }
+  .caps { text-transform: uppercase; letter-spacing: 0.16em; font-size: 10px; color: var(--text); }
+  .spacer { flex: 1; }
+  .tray { display: flex; gap: 10px; align-items: center; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); opacity: 0.85; }
+
+  .desk-body { display: flex; gap: 14px; padding: 14px; min-height: 300px; }
+
+  .dock {
+    width: 54px;
+    padding: 9px 0;
+    border-radius: var(--radius);
+    background: var(--panel);
+    border: 1px solid var(--stroke);
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    backdrop-filter: blur(14px);
+    flex: none;
+  }
+  .app {
+    width: 32px; height: 32px;
+    border-radius: var(--radius-button);
+    display: grid; place-items: center;
+    font-size: 11px;
+    color: #06161C;
+    font-weight: 700;
+    background: linear-gradient(160deg, var(--accent-soft), var(--glow));
+  }
+  .app.alt { background: linear-gradient(160deg, #CFE8E2, #93B3B0); }
+  .app.blue { background: linear-gradient(160deg, #A8F0DC, #17C3A8); }
+  .sep { width: 22px; height: 1px; background: var(--stroke); margin: 2px 0; }
+  .dock .grow { flex: 1; }
+
+  .window {
+    flex: 1;
+    border-radius: var(--radius);
+    background: var(--panel);
+    border: 1px solid var(--stroke);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    backdrop-filter: blur(14px);
+  }
+  .titlebar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--stroke);
+    background: rgba(18, 59, 68, 0.35);
+  }
+  .btn-round { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); opacity: 0.9; }
+  .btn-round.dim { opacity: 0.45; }
+  .window-title { margin-left: 8px; font-size: 11px; color: var(--text-dim); letter-spacing: 0.04em; }
+  .window-body {
+    padding: 16px;
+    background: rgba(10, 32, 40, 0.82);
+    color: var(--text);
+    flex: 1;
+    font-size: 13px;
+  }
+  .window-body h3 { margin: 0 0 4px; font-size: 17px; font-weight: 500; }
+  .window-body p { margin: 0 0 12px; color: var(--text-dim); font-size: 12px; }
+  .pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(47, 216, 192, 0.16);
+    border: 1px solid var(--stroke);
+    color: var(--accent-soft);
+    font-size: 11px;
+    margin-right: 6px;
+  }
+  .pill.due { background: rgba(242, 193, 78, 0.16); color: var(--warn); }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .meter { height: 6px; border-radius: 999px; background: rgba(168,240,220,0.12); overflow: hidden; margin-top: 6px; }
+  .meter span { display: block; height: 100%; background: linear-gradient(90deg, var(--glow), var(--accent-soft)); }
+  .label { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-dim); margin-top: 14px; }
+
+  .art {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+  }
+  .art figure {
+    margin: 0;
+    padding: 18px 14px 12px;
+    border-radius: var(--radius-inner);
+    background: var(--bg-deep) url("wallpapers/CrystalOS/contents/images/1440x900.jpg") center / cover;
+    border: 1px solid var(--stroke);
+  }
+  .art img { display: block; width: 100%; height: 60px; object-fit: fill; }
+  .art figcaption { margin-top: 8px; font-size: 11px; color: var(--text-dim); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--stroke); }
+  th { color: var(--text-dim); font-weight: 500; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; }
+  kbd {
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 12px;
+    background: rgba(18, 59, 68, 0.7);
+    border: 1px solid var(--stroke);
+    border-radius: 6px;
+    padding: 2px 6px;
+    white-space: nowrap;
+  }
+  .note { color: var(--text-dim); font-size: 13px; }
+  footer { margin-top: 48px; color: var(--text-dim); font-size: 12px; text-align: center; }
+  a { color: var(--accent-soft); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="hero-inner">
+      <img src="look-and-feel/CrystalOS/contents/splash/images/gem.svg" alt="CrystalOS gem">
+      <h1>CrystalOS</h1>
+      <p class="tagline">Focus. Research. Create.</p>
+      <p class="sub">The OS for Learning.</p>
+    </div>
+  </header>
+
+  <h2>Palette</h2>
+  <div class="swatches">
+    <div class="swatch"><div class="chip" style="background:#06161C"></div><div class="name">Background base</div><div class="hex">#06161C</div></div>
+    <div class="swatch"><div class="chip" style="background:#0A2028"></div><div class="name">Background deep</div><div class="hex">#0A2028</div></div>
+    <div class="swatch"><div class="chip" style="background:#123B44"></div><div class="name">Aurora mid</div><div class="hex">#123B44</div></div>
+    <div class="swatch"><div class="chip" style="background:#17C3A8"></div><div class="name">Aurora glow</div><div class="hex">#17C3A8</div></div>
+    <div class="swatch"><div class="chip" style="background:#3FE3C4"></div><div class="name">Aurora light</div><div class="hex">#3FE3C4</div></div>
+    <div class="swatch"><div class="chip" style="background:#2FD8C0"></div><div class="name">Accent</div><div class="hex">#2FD8C0</div></div>
+    <div class="swatch"><div class="chip" style="background:#A8F0DC"></div><div class="name">Accent soft</div><div class="hex">#A8F0DC</div></div>
+    <div class="swatch"><div class="chip" style="background:#EAF6F2"></div><div class="name">Text</div><div class="hex">#EAF6F2</div></div>
+    <div class="swatch"><div class="chip" style="background:#93B3B0"></div><div class="name">Text dim</div><div class="hex">#93B3B0</div></div>
+    <div class="swatch"><div class="chip" style="background:rgba(10,34,42,0.62)"></div><div class="name">Panel fill</div><div class="hex">rgba(10,34,42,0.62)</div></div>
+    <div class="swatch"><div class="chip" style="background:rgba(168,240,220,0.18)"></div><div class="name">Panel stroke</div><div class="hex">rgba(168,240,220,0.18)</div></div>
+    <div class="swatch"><div class="chip" style="background:#F2C14E"></div><div class="name">Warning / due</div><div class="hex">#F2C14E</div></div>
+  </div>
+
+  <h2>The desktop</h2>
+  <div class="desk">
+    <div class="topbar">
+      <span class="caps">Research &amp; Drafting</span>
+      <span class="spacer"></span>
+      <span>Mon 8 Dec 2024 &nbsp; 09:41</span>
+      <span class="tray"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span>
+    </div>
+    <div class="desk-body">
+      <div class="dock">
+        <div class="app">F</div>
+        <div class="app alt">W</div>
+        <div class="app alt">G</div>
+        <div class="app alt">K</div>
+        <div class="app blue">F</div>
+        <div class="app alt">N</div>
+        <div class="app blue">Z</div>
+        <div class="app alt">C</div>
+        <div class="sep"></div>
+        <div class="app">L</div>
+        <div class="grow"></div>
+        <div class="app alt">B</div>
+      </div>
+      <div class="window">
+        <div class="titlebar">
+          <span class="btn-round"></span>
+          <span class="btn-round dim"></span>
+          <span class="btn-round dim"></span>
+          <span class="window-title">Team Project Hub</span>
+        </div>
+        <div class="window-body">
+          <h3>Team Project Hub</h3>
+          <p>Research &amp; Drafting · shared with 4 people</p>
+          <span class="pill">Code &amp; Logic</span>
+          <span class="pill">Problem Solving</span>
+          <span class="pill due">Due Fri</span>
+          <div class="label">System Monitor</div>
+          <div class="row">
+            <div style="flex:1;min-width:90px">
+              <div class="hex">CPU 24%</div>
+              <div class="meter"><span style="width:24%"></span></div>
+            </div>
+            <div style="flex:1;min-width:90px">
+              <div class="hex">GPU 12%</div>
+              <div class="meter"><span style="width:12%"></span></div>
+            </div>
+            <div style="flex:1;min-width:90px">
+              <div class="hex">RAM 61%</div>
+              <div class="meter"><span style="width:61%"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2>The real panel art</h2>
+  <p class="note">These are the SVG files inside the theme, not a drawing. Plasma 6 stretches them into the bar, dock, dialog and tooltip.</p>
+  <div class="art">
+    <figure>
+      <img src="desktoptheme/CrystalOS/widgets/panel-background.svg" alt="Panel background">
+      <figcaption>widgets/panel-background.svg · 18 px corners</figcaption>
+    </figure>
+    <figure>
+      <img src="desktoptheme/CrystalOS/widgets/translucentbackground.svg" alt="Translucent background">
+      <figcaption>widgets/translucentbackground.svg</figcaption>
+    </figure>
+    <figure>
+      <img src="desktoptheme/CrystalOS/dialogs/background.svg" alt="Dialog background">
+      <figcaption>dialogs/background.svg</figcaption>
+    </figure>
+  </div>
+
+  <h2>Student shortcuts</h2>
+  <table>
+    <thead><tr><th>Keys</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>Super + F</kbd></td><td>Find files on all drives, and open apps.</td></tr>
+      <tr><td><kbd>Super + N</kbd></td><td>Make a new note in your Notes folder.</td></tr>
+      <tr><td><kbd>Super + Shift + S</kbd></td><td>Copy part of the screen so you can paste it in a group chat.</td></tr>
+      <tr><td><kbd>Control + Alt + R</kbd></td><td>Record an area of the screen.</td></tr>
+      <tr><td><kbd>Super + M</kbd></td><td>Multi-page view: every window in one place.</td></tr>
+    </tbody>
+  </table>
+
+  <footer>
+    CrystalOS for KDE Plasma 6.6 · <a href="README.md">README</a> · install with <kbd>bash install.sh</kbd>
+  </footer>
+</div>
+</body>
+</html>
